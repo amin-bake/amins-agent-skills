@@ -1,0 +1,12 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "TypeScript & Type Safety",
+      "description": "Skills for eliminating AI slop and enforcing strict typing.",
+      "skills": [
+        "unslop"
+      ]
+    }
+  ]
+}
