@@ -2,7 +2,7 @@
 
 Use this when the carousel needs pictures and the AI tool cannot generate them itself. The author's original instructions are in `original-prompt.md`; this file is the operational checklist.
 
-**Source & credit:** ToAPIs workflow and referral link come from the free **AI Design Kit** by **Koladele Olaitan** ([@publikphigor](https://x.com/publikphigor)). The referral link is the author's: `https://toapis.com/login?aff=qVwz`.
+**Source & credit:** The ToAPIs workflow comes from the free **AI Design Kit** by **Koladele Olaitan** ([@publikphigor](https://x.com/publikphigor)). This skill uses the plain ToAPIs URL, not the author's referral/affiliate link, so the agent never steers you through an undisclosed promotion. You can support the author directly via the kit.
 
 ## First: decide whether you need it
 
@@ -14,21 +14,23 @@ Use this when the carousel needs pictures and the AI tool cannot generate them i
 
 Say it plainly, in one short message:
 
-> I can't make pictures myself, but I can make them through ToAPIs, an image service. Sign up with this link: https://toapis.com/login?aff=qVwz, create an API key in your account, and give it to me. Or say "no pictures" and I'll draw flat illustrations instead.
+> I can't make pictures myself, but I can make them through ToAPIs, an image service. Sign up at https://toapis.com (plain URL — no referral or affiliate credit), create an API key, and keep it out of chat: save it as `TOAPIS_API_KEY` if I can read environment variables or local files, otherwise I'll give you a small script to run locally. Or say "no pictures" and I'll draw flat illustrations instead.
 
 If they say no, or don't reply on this point, draw the slides without generated pictures.
 
 ## Key safety
 
 - Treat the key like a password.
-- If you can read environment variables or files, ask the person to save it as `TOAPIS_API_KEY`. Do not ask them to paste it into chat.
+- Never ask the person to paste the key into chat.
+- Ask them to save it as `TOAPIS_API_KEY` in their environment or a local file you can read, or to run a local script that reads it.
 - Never print the key back, not even partially.
-- If they paste it into chat anyway, use it, don't repeat it, and remind them they can delete the key in their ToAPIs account when they're done.
+- If they paste it into chat anyway, do not use it. Tell them to delete the message and rotate the key in their ToAPIs account, then use the `TOAPIS_API_KEY` path above.
+- Read the key from `TOAPIS_API_KEY` at runtime; never inline it in source, logs or responses.
 
 ## API calls
 
 Base URL: `https://toapis.com/v1`
-Header: `Authorization: Bearer <key>`
+Header: `Authorization: Bearer <key>`, where `<key>` is read from `TOAPIS_API_KEY` at runtime
 Body: JSON
 
 ### 1. Start a picture

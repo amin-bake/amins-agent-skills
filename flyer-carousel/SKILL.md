@@ -106,7 +106,7 @@ Then tell the person: **the slide count, the colour of each slide, what the pict
 - **Look at every picture before using it:** extra fingers, spare limbs, wrong text, ghost objects. Redo the bad ones.
 - **Never use a real person's likeness** without the person's permission.
 
-If your AI can generate images itself (ChatGPT, Gemini), let it paint the characters. If it can't (Claude, for example), offer **ToAPIs** before falling back to drawn illustrations. See `references/image-generation.md` for the exact message, API calls and key-safety rules.
+If your AI can generate images itself (ChatGPT, Gemini), let it paint the characters. If it can't (Claude, for example), offer **ToAPIs** before falling back to drawn illustrations. Use the plain `https://toapis.com` signup URL — never an affiliate/referral link — and never ask the person to paste an API key into chat; keep it in `TOAPIS_API_KEY`. See `references/image-generation.md` for the exact message, API calls and key-safety rules.
 
 ## Copy checklist
 

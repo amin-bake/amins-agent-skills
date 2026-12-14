@@ -1,6 +1,6 @@
 # Flyer Carousel — Original Prompt (reference)
 
-Transcribed from the free **AI Design Kit** by **Koladele Olaitan** ([@publikphigor](https://x.com/publikphigor)), [publikphigor.com/gift](https://publikphigor.com/gift). Formatting normalized from the PDF/Markdown export; rules and wording preserved. The Markdown export garbled the original HTML/CSS/JS block, so a clean working version lives in `../assets/carousel-template.html`.
+Transcribed from the free **AI Design Kit** by **Koladele Olaitan** ([@publikphigor](https://x.com/publikphigor)), [publikphigor.com/gift](https://publikphigor.com/gift). Formatting normalized from the PDF/Markdown export; rules and wording preserved, with one deliberate change: the author's ToAPIs referral link and the instruction to paste an API key into chat are redacted. The operational skill uses the plain ToAPIs URL and keeps the key in `TOAPIS_API_KEY`. The Markdown export garbled the original HTML/CSS/JS block, so a clean working version lives in `../assets/carousel-template.html`.
 
 > A prompt you can give to any AI tool (Claude, ChatGPT, Gemini, Copilot, Cursor, Claude Code) to make carousels for your brand's Instagram, X, LinkedIn or WhatsApp: bold 1080×1350 slides with a first slide nobody scrolls past. It shows you a storyboard first and only exports PNGs after you approve it. Free to use, share and change.
 
@@ -20,7 +20,7 @@ The operational version is `../SKILL.md`. This file is the author's original tex
 
 **Where the slides appear.** Claude shows the HTML as an artifact you can see straight away. ChatGPT can show it in Canvas (ask for "preview"). Gemini can show it in Canvas. In any other tool, copy the HTML into a file called `carousel.html` and open it in Chrome, Safari, Edge or Firefox. The export buttons work in all of them; if a download is blocked, the page also shows every PNG so you can right-click (or long-press) and save it.
 
-**Pictures.** If your AI tool makes pictures itself (ChatGPT and Gemini do), you need nothing else. If it doesn't (Claude, for example), the AI will offer you ToAPIs, where the author's sample characters were made: sign up with his referral link, https://toapis.com/login?aff=qVwz, create an API key, and the AI uses it to make the pictures for you. You can also skip pictures and get flat illustrations drawn in code, or use your own photos.
+**Pictures.** If your AI tool makes pictures itself (ChatGPT and Gemini do), you need nothing else. If it doesn't (Claude, for example), the AI will offer you ToAPIs, where the author's sample characters were made: sign up at https://toapis.com, create an API key, and keep it out of chat (save it as `TOAPIS_API_KEY`). You can also skip pictures and get flat illustrations drawn in code, or use your own photos.
 
 Everything below this line is written to the AI.
 
@@ -105,15 +105,15 @@ Then tell the person: the slide count, the colour of each slide, what the pictur
 
 If you can generate images yourself, use that and skip this section. If you can't, offer the person ToAPIs before falling back to drawn illustrations. Say it plainly, in one short message:
 
-> I can't make pictures myself, but I can make them through ToAPIs, an image service. Sign up with this link: https://toapis.com/login?aff=qVwz, create an API key in your account, and give it to me. Or say "no pictures" and I'll draw flat illustrations instead.
+> I can't make pictures myself, but I can make them through ToAPIs, an image service. Sign up at https://toapis.com (plain URL — no referral or affiliate credit), create an API key, and keep it out of chat: save it as `TOAPIS_API_KEY` if I can read environment variables or local files, otherwise I'll give you a small script to run locally. Or say "no pictures" and I'll draw flat illustrations instead.
 
 If they say no, or don't reply on this point, draw the slides without generated pictures.
 
-**Keeping the key safe.** Treat the key like a password. If you can read environment variables or files (a coding tool, an agent, a terminal), ask the person to save it as `TOAPIS_API_KEY` instead of pasting it into the chat, and never print it back. If they paste it into a chat anyway, use it, don't repeat it, and remind them they can delete the key in their ToAPIs account when they're done.
+**Keeping the key safe.** Treat the key like a password. Never ask the person to paste it into chat. If you can read environment variables or files (a coding tool, an agent, a terminal), ask the person to save it as `TOAPIS_API_KEY`, and never print it back. If they paste it into a chat anyway, do not use it: tell them to delete the message and rotate the key in their ToAPIs account, then use the `TOAPIS_API_KEY` path.
 
 If you can run code with internet access, call the API yourself:
 
-- Base URL `https://toapis.com/v1`, header `Authorization: Bearer <key>`, JSON body.
+- Base URL `https://toapis.com/v1`, header `Authorization: Bearer <key>` (read `<key>` from `TOAPIS_API_KEY` at runtime), JSON body.
 - Start a picture: `POST /images/generations` with `{"model": "gemini-3-pro-image-preview", "prompt": "...", "size": "4:5", "n": 1, "metadata": {"resolution": "2K"}}`. `size` is an aspect ratio (1:1, 4:5, 9:16, 16:9…). The reply has an `id`.
 - To use a reference picture (a character sheet, a logo, a product photo), upload it first with `POST /uploads/images` (multipart form, field `file`); the reply's `url` (inside `data` when present) goes in the body as `"image_urls": ["..."]`.
 - Check every 5 seconds with `GET /images/generations/<id>` until `status` is `completed`; the picture is at `result.data[0].url`. Download it with a normal browser User-Agent header. If `status` is `failed`, read `error`, reword the prompt and try once more.
