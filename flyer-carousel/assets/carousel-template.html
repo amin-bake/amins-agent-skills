@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carousel</title>
+
+<!--
+  FLYER CAROUSEL TEMPLATE — 1080 × 1350 per slide.
+  Keep the export code at the bottom as-is. Replace only the demo slides
+  inside .board and the demo styles marked "YOUR SLIDE STYLES HERE".
+  Every slide needs: class="slide", a unique data-name, its own flat ground.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+  :root { --scale: 0.3; }
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 32px;
+    background: #f2f3f5;
+    font-family: system-ui, sans-serif;
+    color: #111;
+  }
+
+  h1 { margin: 0 0 8px; font-size: 20px; }
+  .note { max-width: 70ch; margin: 0 0 20px; line-height: 1.5; }
+
+  .bar { margin: 0 0 24px; }
+  .bar button {
+    font: inherit;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: 0;
+    background: #111;
+    color: #fff;
+    cursor: pointer;
+  }
+  .bar button:disabled { opacity: .6; cursor: progress; }
+
+  .board {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  figure { margin: 0; }
+  .cell {
+    width: calc(1080px * var(--scale));
+    height: calc(1350px * var(--scale));
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+  }
+  .cell > .slide {
+    transform: scale(var(--scale));
+    transform-origin: 0 0;
+  }
+  .cap { margin-top: 6px; font-size: 13px; color: #444; }
+
+  /* Every slide: 1080 × 1350, its own ground, everything positioned inside it. */
+  .slide {
+    width: 1080px;
+    height: 1350px;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    padding: 90px;
+  }
+
+  /* ===== YOUR SLIDE STYLES HERE ===== */
+  .hook {
+    background: #121212;
+    color: #fff;
+  }
+  .hook .brand {
+    position: absolute;
+    top: 60px;
+    left: 90px;
+    font: 600 28px/1 "Source Sans 3", sans-serif;
+    letter-spacing: .02em;
+  }
+  .hook .big {
+    margin: 120px 0 0;
+    font: 800 360px/0.8 "Anybody", "Arial Black", sans-serif;
+    color: #ff5a36;
+  }
+  .hook .headline {
+    margin: 24px 0 0;
+    max-width: 760px;
+    font: 800 96px/0.95 "Anybody", "Arial Black", sans-serif;
+    text-wrap: balance;
+  }
+  .hook .body {
+    margin: 40px 0 0;
+    max-width: 700px;
+    font: 400 40px/1.25 "Source Sans 3", sans-serif;
+    color: #e8e8e8;
+  }
+  .hook .footer { color: #fff; }
+
+  .point {
+    background: #f2f2f2;
+    color: #141414;
+  }
+  .point .topline {
+    font: 600 28px/1 "Source Sans 3", sans-serif;
+    text-transform: none;
+  }
+  .point .headline {
+    margin: 250px 0 0;
+    max-width: 880px;
+    font: 800 112px/0.92 "Anybody", "Arial Black", sans-serif;
+    text-wrap: balance;
+  }
+  .point .body {
+    margin: 40px 0 0;
+    max-width: 760px;
+    font: 400 44px/1.25 "Source Sans 3", sans-serif;
+  }
+  .point .mark {
+    position: absolute;
+    right: 90px;
+    bottom: 240px;
+    width: 260px;
+    height: 260px;
+  }
+
+  .footer {
+    position: absolute;
+    left: 90px;
+    right: 90px;
+    bottom: 60px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    font: 600 24px/1 "Source Sans 3", sans-serif;
+  }
+  .footer .logo { height: 44px; width: auto; display: block; }
+  .footer .swipe { font-weight: 600; }
+  /* ===== END YOUR SLIDE STYLES ===== */
+
+  #out {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  #out img { width: 216px; height: 270px; display: block; }
+  #out a { font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Carousel title</h1>
+<p class="note">One paragraph for the client: what the carousel says and shows.</p>
+
+<div class="bar">
+  <button id="all">Export all slides as PNG</button>
+</div>
+
+<div class="board">
+
+  <!-- ===== DEMO SLIDE 1 — replace with your hook (purple cow) ===== -->
+  <figure style="margin:0">
+    <div class="cell">
+      <div class="slide hook" data-name="01-hook">
+        <div class="brand">Crumb House · Lagos</div>
+
+        <p class="big">36</p>
+        <h2 class="headline">hours. One loaf.</h2>
+        <p class="body">Our sourdough takes a day and a half. Here is what the time buys you.</p>
+
+        <div class="footer">
+          <span>crumbhouse.ng</span>
+          <span class="swipe">Swipe →</span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="cap">1. Hook</figcaption>
+  </figure>
+
+  <!-- ===== DEMO SLIDE 2 — replace with a point slide ===== -->
+  <figure style="margin:0">
+    <div class="cell">
+      <div class="slide point" data-name="02-point">
+        <p class="topline">Crumb House · The 36 hours</p>
+        <h2 class="headline">Time is the ingredient.</h2>
+        <p class="body">A slow ferment builds flavour and a crust that shatters. You cannot rush it.</p>
+
+        <!-- Inline SVG lives inside a positioned div, never positioned itself. -->
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="100%" height="100%" fill="none" stroke="#141414" stroke-width="6">
+            <circle cx="50" cy="50" r="44"></circle>
+            <path d="M28 50h44M50 28v44"></path>
+          </svg>
+        </div>
+
+        <div class="footer">
+          <span>crumbhouse.ng</span>
+          <span class="swipe">Swipe →</span>
+        </div>
+      </div>
+    </div>
+    <figcaption class="cap">2. Point</figcaption>
+  </figure>
+
+  <!-- To add a slide, copy one <figure> block, give the .slide a unique data-name,
+       and keep the footer row. Export order follows the DOM order. -->
+
+</div>
+
+<div id="out"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const out = document.getElementById('out');
+
+  // Fit the preview board to the window without changing the exported size.
+  function fit() {
+    const max = Math.min(360, Math.max(180, window.innerWidth - 48));
+    document.documentElement.style.setProperty('--scale', String(max / 1080));
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  function waitForImages(root) {
+    const images = Array.from(root.querySelectorAll('img'));
+    return Promise.all(images.map((img) => {
+      if (img.complete) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    }));
+  }
+
+  async function exportSlide(slide, i) {
+    // Render a full-size clone off-screen so the scaled preview never affects the export.
+    const holder = document.createElement('div');
+    holder.style.cssText = 'position:fixed;left:-20000px;top:0;width:1080px;height:1350px;';
+    const clone = slide.cloneNode(true);
+    clone.style.transform = 'none';
+    clone.style.width = '1080px';
+    clone.style.height = '1350px';
+    holder.appendChild(clone);
+    document.body.appendChild(holder);
+
+    try {
+      await waitForImages(clone);
+      const canvas = await html2canvas(clone, {
+        width: 1080,
+        height: 1350,
+        scale: 1,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: null,
+        logging: false,
+        windowWidth: 1080,
+        windowHeight: 1350
+      });
+      const url = canvas.toDataURL('image/png');
+      const name = (slide.dataset.name || String(i + 1).padStart(2, '0')) + '.png';
+
+      const wrap = document.createElement('div');
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = 'Slide ' + (i + 1);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      a.textContent = name;
+      wrap.appendChild(img);
+      wrap.appendChild(a);
+      out.appendChild(wrap);
+    } finally {
+      holder.remove();
+    }
+  }
+
+  document.getElementById('all').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const label = btn.textContent;
+    btn.disabled = true;
+    out.innerHTML = '';
+
+    try {
+      await document.fonts.ready;
+      for (let i = 0; i < slides.length; i++) {
+        btn.textContent = 'Exporting ' + (i + 1) + ' of ' + slides.length + '…';
+        await exportSlide(slides[i], i);
+      }
+      btn.textContent = 'Exported';
+    } catch (err) {
+      console.error(err);
+      btn.textContent = 'Export failed — open this file in Chrome, Safari, Edge or Firefox';
+    } finally {
+      setTimeout(() => {
+        btn.textContent = label;
+        btn.disabled = false;
+      }, 1800);
+    }
+  });
+</script>
+</body>
+</html>
